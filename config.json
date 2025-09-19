@@ -1,0 +1,12 @@
+
+
+{
+  "attendance_slots": [
+    { "name": "Period 1", "start": "09:00", "end": "09:01" },
+    { "name": "Period 2", "start": "09:02", "end": "09:03" },
+    { "name": "Period 3", "start": "11:00", "end": "12:00" },
+    { "name": "Lab 1",    "start": "16:29", "end": "16:30" },
+    { "name": "Lab 2",    "start": "16:31", "end": "16:32" }
+  ]
+}
+

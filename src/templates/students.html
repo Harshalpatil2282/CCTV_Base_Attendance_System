@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Students</h3>
+
+<!-- Add Student Form -->
+<form method="post" action="{{ url_for('add_students') }}" class="row g-3">
+  <div class="col-md-3">
+    <input name="student_id" placeholder="Student ID" class="form-control" required>
+  </div>
+  <div class="col-md-4">
+    <input name="name" placeholder="Full Name" class="form-control" required>
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-primary">Add Student</button>
+  </div>
+</form>
+
+<hr>
+
+<!-- Upload Photos Form -->
+<h5>Upload photos for a student</h5>
+<form id="upload-form" enctype="multipart/form-data">
+  <div class="row g-3">
+    <div class="col-md-3">
+      <select id="upload-stud" class="form-select">
+        {% for sid, nm in students %}
+          <option value="{{ sid }}">{{ sid }} - {{ nm }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-5">
+      <input type="file" id="photos" name="photos" multiple class="form-control">
+    </div>
+    <div class="col-md-2">
+      <button type="button" id="btn-upload" class="btn btn-success">Upload & Preprocess</button>
+    </div>
+  </div>
+</form>
+
+<hr>
+
+<!-- Students Table -->
+<table class="table table-sm">
+  <thead>
+    <tr><th>ID</th><th>Name</th></tr>
+  </thead>
+  <tbody>
+    {% for sid, nm in students %}
+      <tr><td>{{ sid }}</td><td>{{ nm }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<script>
+$('#btn-upload').click(function(){
+  var sid = $('#upload-stud').val();
+  var files = $('#photos')[0].files;
+
+  if(!files.length){
+    alert('Pick photos first!');
+    return;
+  }
+
+  var form = new FormData();
+  for(var i=0; i<files.length; i++){
+    form.append('photos', files[i]);
+  }
+
+  $.ajax({
+    url: "/students/" + sid + "/upload",   // ✅ Correct endpoint
+    method: "POST",
+    data: form,
+    processData: false,
+    contentType: false,
+    success: function(){ 
+      alert('Uploaded & Processed!');
+      location.reload(); 
+    },
+    error: function(xhr){
+      alert("Upload failed: " + xhr.responseText);
+    }
+  });
+});
+</script>
+
+{% endblock %}

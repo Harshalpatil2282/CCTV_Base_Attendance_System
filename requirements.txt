@@ -1,0 +1,11 @@
+# Python libs
+torch>=1.7.1 # or a compatible torch build for your system
+torchvision
+facenet-pytorch # MTCNN + InceptionResnetV1
+opencv-python # cv2
+numpy
+Pillow
+flask
+scikit-learn
+joblib
+tqdm

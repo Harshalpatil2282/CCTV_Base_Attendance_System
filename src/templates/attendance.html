@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Attendance for {{ date_str }}</h3>
+
+<form method="get" action="{{ url_for('view_attendance') }}" class="row g-2 mb-2">
+  <div class="col-md-3"><input type="date" name="date" class="form-control" value="{{ date_str }}"></div>
+  <div class="col-md-2"><button class="btn btn-primary">Load</button></div>
+  <div class="col-md-2"><a class="btn btn-success" href="{{ url_for('download_attendance') }}?date={{ date_str }}">Download CSV</a></div>
+</form>
+
+<table class="table table-sm">
+  <thead><tr><th>ID</th><th>Student ID</th><th>Name</th><th>Time</th><th>Slot</th><th>Actions</th></tr></thead>
+  <tbody>
+    {% for r in rows %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.student_id }}</td>
+        <td>{{ r.name }}</td>
+        <td>{{ r.time }}</td>
+        <td>{{ r.slot_name or '' }}</td>
+        <td>
+          <form method="post" action="{{ url_for('delete_attendance', rec_id=r.id) }}" style="display:inline">
+            <input type="hidden" name="date" value="{{ date_str }}">
+            <button class="btn btn-sm btn-danger" onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

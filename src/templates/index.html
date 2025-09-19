@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-3">
+  <div class="col-md-4">
+    <div class="small-box">
+      <h5>Total registered</h5>
+      <h2 id="total-registered">{{ total_registered }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="small-box">
+      <h5>Present today</h5>
+      <h2 id="present-today">{{ present_today }}</h2>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="small-box">
+      <h5>Recognition</h5>
+      <p>Running: <span id="running">{{ 'Yes' if recognition.running else 'No' }}</span></p>
+      <p>Last marked: <span id="last-marked">{{ recognition.last_marked or '-' }}</span></p>
+      <button id="btn-start-att" class="btn btn-success">Start Attendance</button>
+      <button id="btn-stop-att" class="btn btn-danger">Stop Attendance</button>
+      <button id="btn-train" class="btn btn-secondary">Train Model (background)</button>
+    </div>
+  </div>
+</div>
+
+<script>
+$('#btn-start-att').click(function(){
+  $.post("{{ url_for('take_attendance') }}", {}, function(res){
+    alert(JSON.stringify(res));
+    setTimeout(()=>location.reload(),700);
+  });
+});
+$('#btn-stop-att').click(function(){
+  $.post("{{ url_for('stop_attendance') }}", {}, function(res){
+    alert(JSON.stringify(res));
+    setTimeout(()=>location.reload(),700);
+  });
+});
+$('#btn-train').click(function(){
+  $.post("{{ url_for('trigger_train') }}", {}, function(res){
+    alert('Training started');
+  });
+});
+</script>
+
+{% endblock %}

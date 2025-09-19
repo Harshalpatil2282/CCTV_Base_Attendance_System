@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Slots (attendance windows)</h3>
+<p>Define time windows (24h HH:MM) where marking is valid.</p>
+
+<div id="slots-list">
+  {% for s in slots %}
+  <div class="card mb-2 slot-item">
+    <div class="card-body">
+      <input class="form-control slot-name mb-1" value="{{ s.name }}">
+      <div class="row"> 
+        <div class="col"><input class="form-control slot-start" value="{{ s.start }}"></div>
+        <div class="col"><input class="form-control slot-end" value="{{ s.end }}"></div>
+      </div>
+      <button class="btn btn-danger btn-sm mt-2 btn-del">Delete</button>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<button id="btn-add-slot" class="btn btn-primary">Add slot</button>
+<button id="btn-save-slots" class="btn btn-success">Save slots</button>
+
+<script>
+$('#btn-add-slot').click(function(){
+  $('#slots-list').append(`
+    <div class="card mb-2 slot-item"><div class="card-body">
+      <input class="form-control slot-name mb-1" placeholder="Name">
+      <div class="row">
+        <div class="col"><input class="form-control slot-start" placeholder="09:00"></div>
+        <div class="col"><input class="form-control slot-end" placeholder="10:00"></div>
+      </div>
+      <button class="btn btn-danger btn-sm mt-2 btn-del">Delete</button>
+    </div></div>
+  `);
+});
+$(document).on('click', '.btn-del', function(){ $(this).closest('.slot-item').remove(); });
+
+$('#btn-save-slots').click(function(){
+  var slots = [];
+  $('.slot-item').each(function(){
+    var name = $(this).find('.slot-name').val();
+    var start = $(this).find('.slot-start').val();
+    var end = $(this).find('.slot-end').val();
+    if(name && start && end) slots.push({name:name,start:start,end:end});
+  });
+  $.ajax({
+    url: "{{ url_for('slots_view') }}",
+    method: "POST",
+    contentType: "application/json",
+    data: JSON.stringify(slots),
+    success: function(r){ alert('Saved'); location.reload(); }
+  });
+});
+</script>
+{% endblock %}
